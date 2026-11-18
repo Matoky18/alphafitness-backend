@@ -1,16 +1,18 @@
 const express = require("express");
 const app = express ();
 const pool = require("./db");
+
 app.use(express.json());
 
-app.get("/products/:id", async (req,res)=>{
-    const id = req.params.id;
 
-    const result =  await pool.query("SELECT * FROM products WHERE id = $1", [id]);
-    res.json(result.rows[0]);
-
+app.use((req,res,next)=>{
+    const method = req.method;
+    const url = req.url;
+    console.log(method, url)
+    next();
 })
-app.post("/products",async(req,res)=>{
+
+app.post("/products",async(req,res,next)=>{
     const {name, price , stock} = req.body;
     console.log(name, price, stock);
     console.log("stock avant SQL :", stock);
@@ -34,31 +36,45 @@ app.post("/products",async(req,res)=>{
         res.status(201).json(result.rows[0]);
 
     } catch (error) {
-        console.error(error);
-        res.status(400).json({error: "Internal server error"});
-    }  
+        next(error);
+    }      
     
 
 })
 
-app.put("/products/:id", async (req,res)=>{
+app.get("/products/:id", async (req,res,next)=>{
     const id = req.params.id;
-    const {name, price, stock} = req.body;
-
 
     try {
-        const resultat = await pool.query("UPDATE products SET name = $1, price = $2, stock = $3 WHERE id = $4 RETURNING *", [name, price, stock, id]);
-        res.json(resultat.rows[0]);
+        const result =  await pool.query("SELECT * FROM products WHERE id = $1", [id]);
+         if (result.rowCount === 0) {
+            return res.status(404).json({ error: "Product not found" });
+        }
+        return res.json(result.rows[0]);
     } catch (error) {
-        console.error(error);
-       res.status(500).json({
-        error: "Internal server error"
-        });
+       next(error);
     }
 
 })
 
-app.delete("/products/:id", async (req,res)=>{
+
+app.put("/products/:id", async (req,res,next)=>{
+    const id = req.params.id;
+    const {name, price, stock} = req.body;     
+
+    try {
+        const resultat = await pool.query("UPDATE products SET name = $1, price = $2, stock = $3 WHERE id = $4 RETURNING *", [name, price, stock, id]);
+        if (resultat.rowCount === 0) {
+            return res.status(404).json({ error: "Product not found" });
+        }
+        res.json(resultat.rows[0]);
+    } catch (error) {
+        next(error);
+    }
+
+})
+
+app.delete("/products/:id", async (req,res,next)=>{
     const id = req.params.id;
 
     try {
@@ -74,14 +90,27 @@ app.delete("/products/:id", async (req,res)=>{
         })
         
     } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            error: "Internal server error"
-        });
+       next(error)
     }
+})
+
+
+
+app.use((req,res)=>{
+    res.status(404).json({
+        error: "Route not found"
+    })
+})
+
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({
+        error: "Internal server error"
+    });
 })
 
 app.listen(3000,()=>{
     console.log("Server is running on port 3000");
 });
 
+ 
