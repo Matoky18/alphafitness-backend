@@ -99,3 +99,4 @@ CREATE TABLE favori (
     id_produit  VARCHAR(20)  REFERENCES produit(id_produit) ON DELETE CASCADE,
     PRIMARY KEY (id_client, id_produit)
 );
+

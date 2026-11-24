@@ -3,7 +3,6 @@ require("dotenv").config();
 const {Pool} = require("pg");
 
 
-
 const pool = new Pool({
     host : process.env.DB_HOST,
     user : process.env.DB_USER,
@@ -13,7 +12,6 @@ const pool = new Pool({
 })
 
 module.exports = pool;
-
 
 
 // pool.query("SELECT NOW()")
