@@ -37,3 +37,48 @@ VALUES
 ('prot001', 'Proteine', 10, 10, 'Proteine pour la récupération musculaire'),
 ('barprot001', 'Bar Proteine modifié', 10, 10, 'Bar Proteine pour une collation saine'),
 ('aminoc001', 'Amino Acides', 10, 15, 'Améliorer la performance');
+
+
+INSERT INTO produit_categorie (id_produit, id_categorie)
+SELECT v.id_produit, c.id_categorie
+FROM (
+    VALUES
+    -- Musculation
+    ('ha001', 'Musculation'),
+    ('apmus001', 'Musculation'),
+    ('ha002', 'Musculation'),
+    ('pubar001', 'Musculation'),
+    ('apmus002', 'Musculation'),
+    ('susptr001', 'Musculation'),
+
+    -- Cardio
+    ('vel001', 'Cardio'),
+    ('vesp002', 'Cardio'),
+    ('cord001', 'Cardio'),
+    ('tapi001', 'Cardio'),
+    ('rame001', 'Cardio'),
+    ('step001', 'Cardio'),
+
+    -- Vêtement
+    ('vet001', 'Vêtement'),
+    ('sweat001', 'Vêtement'),
+    ('short001', 'Vêtement'),
+    ('debar001', 'Vêtement'),
+    ('debar002', 'Vêtement'),
+
+    -- Accessoire
+    ('gant001', 'Accessoire'),
+    ('gripo001', 'Accessoire'),
+    ('cqt001', 'Accessoire'),
+    ('sac001', 'Accessoire'),
+    ('gourde001', 'Accessoire'),
+    ('tapis001', 'Accessoire'),
+
+    -- Nutrition
+    ('prot001', 'Nutrition'),
+    ('barprot001', 'Nutrition'),
+    ('aminoc001', 'Nutrition')
+) AS v(id_produit, nom_categorie)
+
+JOIN categorie c
+ON c.nom_categorie = v.nom_categorie;
