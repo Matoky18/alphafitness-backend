@@ -82,3 +82,108 @@ FROM (
 
 JOIN categorie c
 ON c.nom_categorie = v.nom_categorie;
+
+
+-- Photos (fichiers dans public/images, servis sous /images)
+-- Pour chaque produit : photo principale d'abord, puis photos secondaires
+INSERT INTO photo (url)
+VALUES
+-- Musculation
+('/images/AltereReglable.png'),
+('/images/new2.png'),
+('/images/haltfondblanc.png'), ('/images/halt3.png'), ('/images/halt2.png'),
+('/images/barrePompe.png'), ('/images/barrePompe2.png'),
+('/images/appareilmusculationphoto1.png'),
+('/images/susptrphoto0.png'),
+
+-- Cardio
+('/images/velotelliptique.png'),
+('/images/velospinning.png'),
+('/images/cordeasauter.png'),
+('/images/tapisdecourse.png'),
+('/images/rameur.png'),
+('/images/stepper.png'),
+
+-- Vêtement
+('/images/joggingsolofb.png'), ('/images/jogging01.png'), ('/images/jogging03.png'),
+('/images/ensemblejoggingfb.png'), ('/images/sweetfb.png'), ('/images/joggingfb.png'),
+('/images/produit5.png'), ('/images/dosproduit5.png'),
+('/images/produit6.png'),
+('/images/debbleu2.png'),
+
+-- Accessoire
+('/images/gantphoto2.png'), ('/images/gantphoto3.png'), ('/images/gantphoto1.png'), ('/images/gantphoto4.png'),
+('/images/gripofondblanc.png'),
+('/images/csqnoireprof1.png'), ('/images/csqnoire1.png'), ('/images/csqnoiredos.png'),
+('/images/casquettenoirehomme.png'), ('/images/csqnoireprof2.png'),
+('/images/sac1.png'), ('/images/sac0.png'), ('/images/sac2.png'),
+('/images/gourdephoto1.png'),
+('/images/tapisphoto01.png'),
+
+-- Nutrition
+('/images/proteine1.png'),
+('/images/proteine2.png'),
+('/images/proteine3.png'), ('/images/proteine3dos.png');
+
+
+INSERT INTO produit_photo (id_produit, id_photo)
+SELECT v.id_produit, p.id_photo
+FROM (
+    VALUES
+    -- Musculation
+    ('ha001', '/images/AltereReglable.png'),
+    ('apmus001', '/images/new2.png'),
+    ('ha002', '/images/haltfondblanc.png'),
+    ('ha002', '/images/halt3.png'),
+    ('ha002', '/images/halt2.png'),
+    ('pubar001', '/images/barrePompe.png'),
+    ('pubar001', '/images/barrePompe2.png'),
+    ('apmus002', '/images/appareilmusculationphoto1.png'),
+    ('susptr001', '/images/susptrphoto0.png'),
+
+    -- Cardio
+    ('vel001', '/images/velotelliptique.png'),
+    ('vesp002', '/images/velospinning.png'),
+    ('cord001', '/images/cordeasauter.png'),
+    ('tapi001', '/images/tapisdecourse.png'),
+    ('rame001', '/images/rameur.png'),
+    ('step001', '/images/stepper.png'),
+
+    -- Vêtement
+    ('vet001', '/images/joggingsolofb.png'),
+    ('vet001', '/images/jogging01.png'),
+    ('vet001', '/images/jogging03.png'),
+    ('sweat001', '/images/ensemblejoggingfb.png'),
+    ('sweat001', '/images/sweetfb.png'),
+    ('sweat001', '/images/joggingfb.png'),
+    ('short001', '/images/produit5.png'),
+    ('short001', '/images/dosproduit5.png'),
+    ('debar001', '/images/produit6.png'),
+    ('debar002', '/images/debbleu2.png'),
+
+    -- Accessoire
+    ('gant001', '/images/gantphoto2.png'),
+    ('gant001', '/images/gantphoto3.png'),
+    ('gant001', '/images/gantphoto1.png'),
+    ('gant001', '/images/gantphoto4.png'),
+    ('gripo001', '/images/gripofondblanc.png'),
+    ('cqt001', '/images/csqnoireprof1.png'),
+    ('cqt001', '/images/csqnoire1.png'),
+    ('cqt001', '/images/csqnoiredos.png'),
+    ('cqt001', '/images/casquettenoirehomme.png'),
+    ('cqt001', '/images/csqnoireprof2.png'),
+    ('sac001', '/images/sac1.png'),
+    ('sac001', '/images/sac0.png'),
+    ('sac001', '/images/sac2.png'),
+    ('gourde001', '/images/gourdephoto1.png'),
+    ('tapis001', '/images/tapisphoto01.png'),
+
+    -- Nutrition
+    ('prot001', '/images/proteine1.png'),
+    ('barprot001', '/images/proteine2.png'),
+    ('aminoc001', '/images/proteine3.png'),
+    ('aminoc001', '/images/proteine3dos.png')
+) AS v(id_produit, url)
+
+JOIN photo p
+ON p.url = v.url;
