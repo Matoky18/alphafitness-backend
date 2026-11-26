@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 const app = express ();
 const productRoutes = require("./routes/products.routes");
 const errorMiddleware = require("./middlewares/error.middleware");
@@ -12,6 +13,8 @@ app.use((req,res,next)=>{
     console.log(method, url)
     next();
 })
+
+app.use("/images", express.static(path.join(__dirname, "public", "images")));
 
 app.use(productRoutes);
 
