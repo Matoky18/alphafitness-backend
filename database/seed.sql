@@ -39,6 +39,16 @@ VALUES
 ('aminoc001', 'Amino Acides', 10, 15, 'Améliorer la performance');
 
 
+-- Catégories (id_categorie généré automatiquement par PostgreSQL)
+INSERT INTO categorie (nom_categorie)
+VALUES
+('Musculation'),
+('Cardio'),
+('Vêtement'),
+('Accessoire'),
+('Nutrition');
+
+
 INSERT INTO produit_categorie (id_produit, id_categorie)
 SELECT v.id_produit, c.id_categorie
 FROM (
@@ -183,6 +193,7 @@ FROM (
     ('barprot001', '/images/proteine2.png'),
     ('aminoc001', '/images/proteine3.png'),
     ('aminoc001', '/images/proteine3dos.png')
+    
 ) AS v(id_produit, url)
 
 JOIN photo p

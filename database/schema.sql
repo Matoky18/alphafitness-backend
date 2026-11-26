@@ -35,7 +35,7 @@ CREATE TABLE produit (
 );
 
 CREATE TABLE categorie (
-    id_categorie   INTEGER       GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_categorie   INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom_categorie  VARCHAR(100)  NOT NULL UNIQUE
 );
 
