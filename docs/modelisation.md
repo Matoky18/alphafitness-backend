@@ -12,7 +12,7 @@ Le champ `commande.statut_cmd` correspond à une évolution prévue dont la migr
 
 ## Diagramme entité-relation (ERD)
 
-Le [diagramme SVG du README](../README.md#diagramme-entité-relation-erd), dont la [source Mermaid](erd.mmd) est conservée, présente les onze tables, les attributs, les clés et leurs relations. Il constitue la représentation graphique du modèle relationnel cible.
+Le [diagramme Mermaid du README](../README.md#diagramme-entité-relation-erd) présente les onze tables, les attributs, les clés et leurs relations. Il constitue la représentation graphique du modèle relationnel cible.
 
 ## Relations et cardinalités métier
 
