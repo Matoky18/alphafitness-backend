@@ -219,7 +219,7 @@ Les fonctionnalités suivantes restent à développer ou à compléter :
 - Scripts de création du schéma et tests automatisés.
 - Intégration avec le frontend.
 
-Cette version est destinée au développement local et n'est pas prête pour une mise en production. Les routes de modification et de suppression ne disposent pas encore de contrôle d'accès.
+Backend en cours de développement.
 
 ## Licence
 
