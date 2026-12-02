@@ -94,6 +94,113 @@ Client HTTP
 | `middlewares/` | Gestion centralisée des erreurs |
 | `db.js` | Configuration du pool de connexions PostgreSQL |
 
+## Modélisation des données — modèle cible
+
+Le modèle relationnel d'AlphaFitness comprend 11 tables : clients, produits, catégories, photos, commandes, paiements et cinq tables d'association. Il représente la conception du futur système e-commerce.
+
+### Diagramme entité-relation (ERD)
+
+```mermaid
+erDiagram
+    CLIENT ||--o{ COMMANDE : passe
+    COMMANDE ||--|{ COMMANDE_PRODUIT : contient
+    PRODUIT ||--o{ COMMANDE_PRODUIT : "apparaît dans"
+
+    COMMANDE ||--o| PAIEMENT : avoir
+
+    PRODUIT ||--o{ PRODUIT_CATEGORIE : "appartient à"
+    CATEGORIE ||--o{ PRODUIT_CATEGORIE : contient
+
+    PRODUIT ||--o{ PRODUIT_PHOTO : possède
+    PHOTO ||--o{ PRODUIT_PHOTO : "est associée à"
+
+    CLIENT ||--o{ PANIER : ajoute
+    PRODUIT ||--o{ PANIER : "est ajouté au panier"
+
+    CLIENT ||--o{ FAVORI : ajoute
+    PRODUIT ||--o{ FAVORI : "est ajouté aux favoris"
+
+    CLIENT {
+        int id_client PK
+        varchar(100) nom
+        varchar(255) mail UK
+        varchar(30) numero
+        text mdp_hash
+        varchar(20) statut_compte
+    }
+
+    PRODUIT {
+        varchar(20) id_produit PK
+        varchar(150) nom_produit
+        int stock
+        numeric prix_unitaire
+        text description
+        boolean actif
+    }
+
+    CATEGORIE {
+        int id_categorie PK
+        varchar(100) nom_categorie UK
+    }
+
+    PHOTO {
+        int id_photo PK
+        text url
+    }
+
+    COMMANDE {
+        int num_cmd PK
+        timestamptz date_cmd
+        int id_client FK
+        varchar(20) statut_cmd
+    }
+
+    COMMANDE_PRODUIT {
+        int num_cmd PK, FK
+        varchar(20) id_produit PK, FK
+        int quantite
+        numeric prix_au_moment_commande
+    }
+
+    PAIEMENT {
+        int id_paiement PK
+        varchar(50) methode
+        varchar(30) statut
+        timestamptz date_paiement
+        numeric montant
+        int num_cmd FK, UK
+    }
+
+    PRODUIT_CATEGORIE {
+        varchar(20) id_produit PK, FK
+        int id_categorie PK, FK
+    }
+
+    PRODUIT_PHOTO {
+        varchar(20) id_produit PK, FK
+        int id_photo PK, FK
+    }
+
+    PANIER {
+        int id_client PK, FK
+        varchar(20) id_produit PK, FK
+        int quantite
+    }
+
+    FAVORI {
+        int id_client PK, FK
+        varchar(20) id_produit PK, FK
+    }
+```
+
+**Légende :** PK = clé primaire ; FK = clé étrangère ; UK = contrainte d'unicité. Les types `numeric` du diagramme correspondent à `NUMERIC(10,2)` dans le modèle relationnel.
+
+### État d'intégration
+
+Ce diagramme reprend le modèle documenté pendant la conception d'AlphaFitness. L'API actuellement publiée utilise encore la table simplifiée `products`. L'adaptation de l'API au modèle cible reste en cours ; la migration de `statut_cmd` et l'évolution des règles de suppression des produits restent à finaliser.
+
+Les cardinalités du diagramme décrivent les liens du modèle relationnel ; certaines contraintes métier minimales, notamment la présence d'au moins une catégorie et une photo par produit, devront être garanties lors de l'intégration.
+
 ## Statut et limites actuelles
 
 Le backend est en cours de développement. La version actuellement publiée contient les opérations CRUD sur les produits individuels, des requêtes SQL paramétrées, une validation à la création, la journalisation des requêtes et la gestion des erreurs HTTP.
