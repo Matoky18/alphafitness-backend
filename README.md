@@ -219,8 +219,3 @@ Les fonctionnalités suivantes restent à développer ou à compléter :
 - Scripts de création du schéma et tests automatisés.
 - Intégration avec le frontend.
 
-Backend en cours de développement.
-
-## Licence
-
-Le fichier `package.json` indique ISC, mais aucun fichier LICENSE n'est présent dans le dépôt.
