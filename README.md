@@ -98,6 +98,11 @@ Client HTTP
 
 Le modèle relationnel d'AlphaFitness comprend 11 tables : clients, produits, catégories, photos, commandes, paiements et cinq tables d'association. Il représente la conception du futur système e-commerce.
 
+### Documentation détaillée
+
+- [Modélisation des données](docs/modelisation.md) — entités, cardinalités, schéma relationnel, normalisation et tests d'intégrité.
+- [Règles métier](docs/regles-metier.md) — besoins, contraintes, comportements et évolutions prévues.
+
 ### Diagramme entité-relation (ERD)
 
 ```mermaid
