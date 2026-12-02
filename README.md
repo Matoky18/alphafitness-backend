@@ -105,98 +105,11 @@ Le modèle relationnel d'AlphaFitness comprend 11 tables : clients, produits, ca
 
 ### Diagramme entité-relation (ERD)
 
-```mermaid
-erDiagram
-    CLIENT ||--o{ COMMANDE : passe
-    COMMANDE ||--|{ COMMANDE_PRODUIT : contient
-    PRODUIT ||--o{ COMMANDE_PRODUIT : "apparaît dans"
+![Diagramme entité-relation du modèle cible AlphaFitness](docs/erd.svg)
 
-    COMMANDE ||--o| PAIEMENT : avoir
+[Afficher le diagramme SVG](docs/erd.svg) · [Source Mermaid modifiable](docs/erd.mmd)
 
-    PRODUIT ||--o{ PRODUIT_CATEGORIE : "appartient à"
-    CATEGORIE ||--o{ PRODUIT_CATEGORIE : contient
-
-    PRODUIT ||--o{ PRODUIT_PHOTO : possède
-    PHOTO ||--o{ PRODUIT_PHOTO : "est associée à"
-
-    CLIENT ||--o{ PANIER : ajoute
-    PRODUIT ||--o{ PANIER : "est ajouté au panier"
-
-    CLIENT ||--o{ FAVORI : ajoute
-    PRODUIT ||--o{ FAVORI : "est ajouté aux favoris"
-
-    CLIENT {
-        int id_client PK
-        varchar(100) nom
-        varchar(255) mail UK
-        varchar(30) numero
-        text mdp_hash
-        varchar(20) statut_compte
-    }
-
-    PRODUIT {
-        varchar(20) id_produit PK
-        varchar(150) nom_produit
-        int stock
-        numeric prix_unitaire
-        text description
-        boolean actif
-    }
-
-    CATEGORIE {
-        int id_categorie PK
-        varchar(100) nom_categorie UK
-    }
-
-    PHOTO {
-        int id_photo PK
-        text url
-    }
-
-    COMMANDE {
-        int num_cmd PK
-        timestamptz date_cmd
-        int id_client FK
-        varchar(20) statut_cmd
-    }
-
-    COMMANDE_PRODUIT {
-        int num_cmd PK, FK
-        varchar(20) id_produit PK, FK
-        int quantite
-        numeric prix_au_moment_commande
-    }
-
-    PAIEMENT {
-        int id_paiement PK
-        varchar(50) methode
-        varchar(30) statut
-        timestamptz date_paiement
-        numeric montant
-        int num_cmd FK, UK
-    }
-
-    PRODUIT_CATEGORIE {
-        varchar(20) id_produit PK, FK
-        int id_categorie PK, FK
-    }
-
-    PRODUIT_PHOTO {
-        varchar(20) id_produit PK, FK
-        int id_photo PK, FK
-    }
-
-    PANIER {
-        int id_client PK, FK
-        varchar(20) id_produit PK, FK
-        int quantite
-    }
-
-    FAVORI {
-        int id_client PK, FK
-        varchar(20) id_produit PK, FK
-    }
-```
+Le diagramme est affiché au format SVG pour éviter les erreurs du moteur de rendu Mermaid de GitHub. La source Mermaid reste disponible pour les modifications ultérieures.
 
 **Légende :** PK = clé primaire ; FK = clé étrangère ; UK = contrainte d'unicité. Les types `numeric` du diagramme correspondent à `NUMERIC(10,2)` dans le modèle relationnel.
 
